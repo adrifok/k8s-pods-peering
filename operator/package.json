@@ -1,0 +1,12 @@
+{
+  "name": "peermesh-operator",
+  "version": "1.0.0",
+  "main": "operator.js",
+  "scripts": {
+    "start": "node operator.js"
+  },
+  "dependencies": {
+    "@kubernetes/client-node": "^0.21.0",
+    "node-forge": "^1.3.1"
+  }
+}

@@ -1,0 +1,60 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: luxormeshes.peering.luxor.tech
+spec:
+  group: peering.luxor.tech
+  names:
+    kind: LuxorMesh
+    listKind: LuxorMeshList
+    plural: luxormeshes
+    singular: luxormesh
+    shortNames:
+      - lm
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Replicas
+          type: integer
+          jsonPath: .spec.replicas
+        - name: Ready
+          type: integer
+          jsonPath: .status.readyPeers
+        - name: Interval(s)
+          type: integer
+          jsonPath: .spec.pingInterval
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [replicas, pingInterval, image]
+              properties:
+                replicas:
+                  type: integer
+                  minimum: 1
+                pingInterval:
+                  type: integer
+                  minimum: 1
+                  description: Seconds between pings
+                image:
+                  type: string
+                port:
+                  type: integer
+                  default: 8443
+            status:
+              type: object
+              properties:
+                readyPeers:
+                  type: integer
+                totalPeers:
+                  type: integer

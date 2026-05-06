@@ -1,0 +1,10 @@
+apiVersion: peering.luxor.tech/v1alpha1
+kind: LuxorMesh
+metadata:
+  name: luxor
+  namespace: default
+spec:
+  replicas: 3
+  pingInterval: 30
+  image: example-server:latest
+  port: 8443
